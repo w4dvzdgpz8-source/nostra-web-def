@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vermely.design — Kreativstudio für Marken & digitale Erlebnisse</title>
+<meta name="description" content="Unabhängiges Kreativstudio. Webdesign, Branding, UX/UI und Werbung — Strategie, Design und Technologie aus einer Hand." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   VERMELY.DESIGN — Design System
+   Editorial luxury · forest / sage / ivory · high-contrast serif
+   ============================================================ */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* palette — dark wine red + beige */
+  --ivory:        #ECE3D1;
+  --bone:         #F4EFE4;
+  --beige:        #DFD4BE;
+  --sand:         #D2C4A9;
+  --forest:       #3A1E25;   /* primary dark wine (text, dark UI) */
+  --forest-deep:  #2A141A;
+  --forest-soft:  #5C3640;
+  --sage:         #8A3A46;   /* accent wine (italics, eyebrows, dots) */
+  --sage-light:   #B5717A;   /* light wine for on-dark accents */
+  --clay:         #B08968;
+  --warm-gray:    #6F6052;
+  --warm-gray-lt: #9A8C79;
+  --line:         rgba(58,30,37,0.16);
+  --line-soft:    rgba(58,30,37,0.08);
+
+  /* semantic */
+  --bg:        var(--ivory);
+  --fg:        var(--forest);
+  --muted:     var(--warm-gray);
+
+  /* type */
+  --serif: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  --sans:  "Manrope", system-ui, -apple-system, sans-serif;
+  --mono:  "IBM Plex Mono", "SFMono-Regular", monospace;
+
+  /* spacing rhythm */
+  --gut: clamp(20px, 5vw, 80px);
+  --section-pad: clamp(80px, 12vh, 180px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --maxw: 1480px;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+:where(#leistungen, #arbeiten, #prozess, #studio, #faq, #kontakt) { scroll-margin-top: 90px; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.55;
+  font-size: clamp(15px, 1.05vw, 17px);
+  font-weight: 400;
+  overflow-x: hidden;
+  letter-spacing: 0.01em;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+::selection { background: var(--forest); color: var(--ivory); }
+
+/* film grain overlay */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9000;
+  opacity: 0.035; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMycvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gut); }
+.section { padding-block: var(--section-pad); position: relative; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 500;
+  display: inline-flex; align-items: center; gap: 0.7em;
+}
+.eyebrow::before {
+  content: ""; width: 28px; height: 1px; background: var(--sage); display: inline-block;
+}
+
+.section-head { max-width: 980px; margin-bottom: clamp(48px, 6vw, 92px); }
+.section-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  font-size: clamp(2.4rem, 5.4vw, 4.7rem);
+  margin-top: 0.5em;
+}
+.section-title em { font-style: italic; color: var(--sage); }
+.section-intro { margin-top: 1.4em; font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.7em;
+  font-family: var(--sans); font-weight: 500;
+  font-size: 0.92rem; letter-spacing: 0.01em;
+  padding: 1.05em 1.7em; border-radius: 100px;
+  position: relative; overflow: hidden;
+  transition: transform 0.5s var(--ease), color 0.4s var(--ease), background 0.4s var(--ease);
+  white-space: nowrap;
+}
+.btn .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.5; transition: transform 0.5s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:hover .dot { transform: scale(1.6); }
+
+.btn-primary { background: var(--forest); color: var(--ivory); }
+.btn-primary::before {
+  content: ""; position: absolute; inset: 0; background: var(--forest-deep);
+  transform: translateY(101%); transition: transform 0.5s var(--ease); z-index: -1;
+}
+.btn-primary:hover::before { transform: translateY(0); }
+
+.btn-ghost { background: transparent; color: var(--forest); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--forest); }
+
+.btn-arrow svg { width: 14px; height: 14px; transition: transform 0.5s var(--ease); }
+.btn-arrow:hover svg { transform: translate(3px, -3px); }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px var(--gut);
+  transition: padding 0.5s var(--ease), background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.nav.scrolled {
+  padding-block: 13px;
+  background: rgba(245,241,232,0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--line-soft);
+}
+.brand { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.01em; font-weight: 500; display: flex; align-items: center; gap: 0.55em; }
+.brand .mark { width: 22px; height: 22px; flex: none; }
+.brand b { font-weight: 500; }
+.brand span { font-style: italic; color: var(--sage); }
+
+.nav-links { display: flex; gap: 2.2vw; align-items: center; }
+.nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--forest); position: relative; padding: 4px 0; }
+.nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0; background: var(--forest); transition: width 0.4s var(--ease); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-right { display: flex; align-items: center; gap: 18px; }
+
+/* language switch */
+.lang {
+  display: flex; align-items: center; gap: 2px;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em;
+  padding: 5px; border-radius: 100px; box-shadow: inset 0 0 0 1px var(--line);
+}
+.lang button { padding: 5px 9px; border-radius: 100px; color: var(--warm-gray); transition: color 0.3s, background 0.3s; font-weight: 500; }
+.lang button.active { background: var(--forest); color: var(--ivory); }
+
+.nav-toggle { display: none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100svh; position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-top: 104px; padding-bottom: 54px;
+  overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+/* organic blobs */
+.blob { position: absolute; border-radius: 50%; filter: blur(48px); opacity: 0.55; will-change: transform; }
+.blob.b1 { width: 46vw; height: 46vw; background: var(--sage); top: -8vw; right: -6vw; opacity: 0.32; }
+.blob.b2 { width: 38vw; height: 38vw; background: var(--clay); bottom: -12vw; left: -8vw; opacity: 0.18; }
+.blob.b3 { width: 26vw; height: 26vw; background: var(--forest); top: 30%; left: 40%; opacity: 0.08; }
+
+.hero-inner { position: relative; z-index: 2; width: 100%; }
+.hero-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  line-height: 1.02; letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+.hero-title em { font-style: italic; color: var(--sage); }
+.hero-eyebrow { margin-bottom: clamp(20px, 3vw, 34px); }
+.hero-bottom {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 40px; margin-top: clamp(32px, 4.5vw, 56px);
+}
+.hero-sub { max-width: 44ch; font-size: 1.18rem; color: var(--forest-soft); line-height: 1.5; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+.scroll-cue { position: absolute; bottom: 28px; left: var(--gut); display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-gray); z-index: 2; }
+.scroll-cue .line { width: 1px; height: 38px; background: var(--line); position: relative; overflow: hidden; }
+.scroll-cue .line::after { content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 100%; background: var(--forest); animation: scrolldown 2.2s var(--ease) infinite; }
+@keyframes scrolldown { 0% { top: -100%; } 60%,100% { top: 100%; } }
+
+/* ---- Hero background variants (tweakable) ---- */
+/* default = organic blobs (above) */
+body[data-herobg="aurora"] .blob { display: none; }
+body[data-herobg="aurora"] .hero-bg {
+  background:
+    radial-gradient(60% 80% at 78% 18%, color-mix(in oklch, var(--sage) 55%, transparent), transparent 70%),
+    radial-gradient(55% 70% at 12% 90%, color-mix(in oklch, var(--clay) 40%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 50% 40%, color-mix(in oklch, var(--forest) 18%, transparent), transparent 70%);
+  filter: blur(10px); animation: auroraShift 18s var(--ease-soft) infinite alternate;
+}
+@keyframes auroraShift { to { transform: scale(1.15) translate(-3%, 2%); } }
+
+body[data-herobg="minimal"] .blob { opacity: 0.05; filter: blur(70px); }
+body[data-herobg="minimal"] .hero-title { font-size: clamp(3.1rem, 9vw, 9rem); }
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee { border-block: 1px solid var(--line); padding-block: 26px; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 0; animation: marquee 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-style: italic; color: var(--forest); padding-inline: 1.2em; display: inline-flex; align-items: center; gap: 2.4em; }
+.marquee-track span::after { content: ""; width: 8px; height: 8px; background: var(--sage); border-radius: 50%; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-list { border-top: 1px solid var(--line); }
+.service-row {
+  display: grid; grid-template-columns: 0.6fr 2.4fr 2fr auto;
+  gap: clamp(18px, 4vw, 60px); align-items: start;
+  padding-block: clamp(34px, 4vw, 52px); border-bottom: 1px solid var(--line);
+  position: relative; transition: padding-left 0.5s var(--ease);
+}
+.service-row::before { content: ""; position: absolute; left: -2vw; top: 0; bottom: 0; width: 0; background: var(--forest); opacity: 0; transition: opacity 0.4s; }
+.service-row:hover { padding-left: 1.4vw; }
+.service-num { font-family: var(--mono); font-size: 0.8rem; color: var(--sage); letter-spacing: 0.1em; padding-top: 0.6em; }
+.service-name { font-family: var(--serif); font-size: clamp(1.7rem, 3.2vw, 2.7rem); line-height: 1.04; font-weight: 400; letter-spacing: -0.01em; }
+.service-desc { color: var(--muted); font-size: 1.02rem; padding-top: 0.4em; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.service-tags span { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--forest-soft); padding: 5px 11px; border-radius: 100px; box-shadow: inset 0 0 0 1px var(--line); }
+.service-ico { width: 46px; height: 46px; flex: none; opacity: 0.85; transition: transform 0.6s var(--ease); }
+.service-row:hover .service-ico { transform: rotate(45deg); }
+
+/* ============================================================
+   PORTFOLIO
+   ============================================================ */
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(20px, 3vw, 40px); }
+.proj { position: relative; cursor: pointer; display: block; color: inherit; text-decoration: none; }
+.proj:nth-child(even) { margin-top: clamp(0px, 7vw, 90px); }
+.proj-media {
+  position: relative; aspect-ratio: 4/3.1; border-radius: 6px; overflow: hidden;
+  background: var(--beige);
+}
+.proj-media .ph { position: absolute; inset: 0; }
+.proj-media .ph-label { position: absolute; left: 18px; bottom: 16px; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.85); z-index: 2; }
+.proj-media::after {
+  content: ""; position: absolute; inset: 0; background: var(--forest);
+  opacity: 0; transition: opacity 0.6s var(--ease); z-index: 1;
+}
+.proj:hover .proj-media::after { opacity: 0.12; }
+.proj-media .view {
+  position: absolute; inset: 0; display: grid; place-items: center; z-index: 3;
+  opacity: 0; transition: opacity 0.5s var(--ease);
+}
+.proj-media .view span {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--forest); background: var(--ivory); padding: 12px 22px; border-radius: 100px;
+  transform: translateY(10px); transition: transform 0.5s var(--ease);
+}
+.proj:hover .proj-media .view { opacity: 1; }
+.proj:hover .proj-media .view span { transform: translateY(0); }
+.proj-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+.proj:hover .proj-img { transform: scale(1.04); }
+.proj-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; gap: 16px; }
+.proj-name { font-family: var(--serif); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 400; }
+.proj-cat { color: var(--muted); font-size: 0.95rem; }
+.proj-year { font-family: var(--mono); font-size: 0.74rem; color: var(--sage); letter-spacing: 0.08em; }
+.proj-disc { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm-gray); margin-top: 4px; }
+
+/* project logo lockups */
+.proj-scrim { position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(120% 100% at 50% 42%, rgba(20,8,12,0.20), rgba(20,8,12,0.46)); }
+.proj-logo {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: var(--ivory); padding: 24px;
+  text-shadow: 0 1px 22px rgba(0,0,0,0.35);
+  transition: opacity 0.5s var(--ease), transform 0.9s var(--ease);
+}
+.proj:hover .proj-logo { opacity: 0.12; transform: scale(1.03); }
+.proj-logo .lg-main { display: block; }
+.proj-logo .lg-sub {
+  font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase;
+  letter-spacing: 0.3em; opacity: 0.82; margin-top: 0.8em;
+}
+.proj-logo .lg-rule { width: 30px; height: 1px; background: currentColor; opacity: 0.5; margin: 0 auto; }
+.proj-logo .lg-rule + .lg-main { margin-top: 0.6em; }
+.proj-logo .lg-sub + .lg-rule { margin-top: 0.8em; }
+
+/* striped placeholder fills */
+.ph-stripe { width: 100%; height: 100%; }
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+.process-wrap { position: relative; }
+.process-track { position: relative; }
+.proc-progress { position: absolute; left: 0; top: 0; height: 1px; width: 100%; background: var(--line); }
+.proc-progress i { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: var(--forest); transition: width 0.2s linear; }
+.proc-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 2vw, 32px); padding-top: 40px; }
+.proc-step { position: relative; }
+.proc-step .num { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; color: var(--sage-light); font-weight: 400; transition: color 0.5s var(--ease); }
+.proc-step.active .num { color: var(--forest); }
+.proc-step .node { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--sage); margin: 22px 0 26px; transition: background 0.5s, box-shadow 0.5s; }
+.proc-step.active .node { background: var(--forest); box-shadow: inset 0 0 0 1.5px var(--forest); }
+.proc-step h4 { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; margin-bottom: 10px; }
+.proc-step p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+.about-photo { position: relative; aspect-ratio: 4/4.6; border-radius: 8px; overflow: hidden;
+  background: #C8BBA0; background-image: repeating-linear-gradient(135deg, #C8BBA0 0, #C8BBA0 16px, #B7A888 16px, #B7A888 32px);
+  box-shadow: 0 30px 60px -40px rgba(20,39,30,0.55); }
+.about-photo::before { content: "PORTRAIT"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.28em; color: rgba(30,58,45,0.45); }
+.about-photo .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ivory); background: linear-gradient(transparent, rgba(20,39,30,0.65)); }
+.about-body p { font-size: 1.2rem; line-height: 1.6; color: var(--forest-soft); margin-bottom: 2em; }
+.editable-copy { outline: none; border-radius: 4px; transition: box-shadow 0.3s var(--ease), background 0.3s var(--ease); cursor: text; }
+.editable-copy:hover { box-shadow: 0 0 0 1px var(--line); }
+.editable-copy:focus { box-shadow: 0 0 0 1.5px var(--sage); background: rgba(138,58,70,0.04); }
+.editable-copy:empty::before { content: "Escribe tu texto aquí…"; color: var(--warm-gray-lt); }
+.about-stats { display: flex; gap: clamp(24px, 4vw, 56px); margin: 2.4em 0; padding-block: 28px; border-block: 1px solid var(--line); }
+.about-stats .stat { display: flex; align-items: baseline; gap: 16px; }
+.about-stats .stat .n { font-family: var(--serif); font-size: clamp(2.4rem, 4.4vw, 3.4rem); line-height: 1; color: var(--sage); }
+.about-stats .stat .l { font-size: 1rem; color: var(--forest-soft); margin-top: 0; max-width: 26ch; line-height: 1.4; }
+
+.values { margin-top: 1em; }
+.values h5 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 18px; }
+.values-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.value-chip {
+  font-family: var(--serif); font-style: italic; font-size: 1.15rem;
+  padding: 8px 18px; border-radius: 100px; box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.4s, color 0.4s, box-shadow 0.4s;
+}
+.value-chip:hover { background: var(--forest); color: var(--ivory); box-shadow: inset 0 0 0 1px var(--forest); }
+
+/* glass card accent */
+.glass {
+  background: rgba(255,255,255,0.28);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4), 0 20px 50px -30px rgba(20,39,30,0.4);
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testi-scroller { display: flex; gap: clamp(18px, 2vw, 28px); overflow-x: auto; padding-bottom: 18px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+.testi-scroller::-webkit-scrollbar { display: none; }
+.testi-scroller.drag { cursor: grabbing; }
+.testi-card {
+  flex: 0 0 min(440px, 82vw); scroll-snap-align: start;
+  padding: clamp(28px, 3vw, 42px); border-radius: 8px;
+  background: var(--bone); box-shadow: inset 0 0 0 1px var(--line-soft);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.testi-card .quote-mark { font-family: var(--serif); font-size: 4rem; line-height: 0.5; color: var(--sage); height: 30px; }
+.testi-card .quote { font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.32; font-weight: 400; margin: 28px 0 36px; letter-spacing: -0.01em; }
+.testi-card .quote em { font-style: italic; color: var(--sage); }
+.testi-who { display: flex; align-items: center; gap: 14px; }
+.testi-who .av { width: 42px; height: 42px; border-radius: 50%; background: var(--sage); flex: none; display: grid; place-items: center; color: var(--ivory); font-family: var(--serif); font-size: 1.1rem; }
+.testi-who .nm { font-weight: 600; font-size: 0.96rem; }
+.testi-who .rl { color: var(--muted); font-size: 0.85rem; }
+
+/* ============================================================
+   WHY / DIFFERENTIATOR
+   ============================================================ */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.why-cell { background: var(--bg); padding: clamp(28px, 3vw, 44px); transition: background 0.5s var(--ease); }
+.why-cell:hover { background: var(--bone); }
+.why-cell .wn { font-family: var(--mono); font-size: 0.74rem; color: var(--sage); letter-spacing: 0.1em; }
+.why-cell h4 { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; margin: 28px 0 12px; }
+.why-cell p { color: var(--muted); font-size: 0.98rem; }
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(30px, 5vw, 80px); align-items: start; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; padding: clamp(22px, 2.4vw, 30px) 0; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 400; }
+.faq-q .ico { width: 20px; height: 20px; flex: none; position: relative; }
+.faq-q .ico::before, .faq-q .ico::after { content: ""; position: absolute; background: var(--forest); transition: transform 0.4s var(--ease); }
+.faq-q .ico::before { left: 0; top: 50%; width: 100%; height: 1.5px; transform: translateY(-50%); }
+.faq-q .ico::after { left: 50%; top: 0; width: 1.5px; height: 100%; transform: translateX(-50%); }
+.faq-item.open .ico::after { transform: translateX(-50%) scaleY(0); }
+.faq-a { overflow: hidden; height: 0; transition: height 0.45s var(--ease); }
+.faq-a-inner { padding-bottom: clamp(22px, 2.4vw, 30px); color: var(--muted); font-size: 1.05rem; max-width: 60ch; line-height: 1.6; }
+
+/* ============================================================
+   FINAL CTA
+   ============================================================ */
+.final { background: var(--forest); color: var(--ivory); position: relative; overflow: hidden; border-radius: clamp(16px, 3vw, 40px); margin: 0 var(--gut) var(--gut); }
+.final .wrap { text-align: center; padding-block: clamp(90px, 14vw, 200px); position: relative; z-index: 2; }
+.final .eyebrow { color: var(--sage-light); }
+.final .eyebrow::before { background: var(--sage-light); }
+.final-title { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7vw, 6rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0.4em auto; max-width: 16ch; }
+.final-title em { font-style: italic; color: var(--sage-light); }
+.final-sub { color: rgba(245,241,232,0.7); font-size: 1.2rem; max-width: 48ch; margin: 0 auto 2.4em; }
+.final .btn-primary { background: var(--ivory); color: var(--forest); }
+.final .btn-primary::before { background: var(--sage-light); }
+.final-email { display: block; margin-top: 34px; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.1em; color: var(--sage-light); }
+.final-blob { position: absolute; border-radius: 50%; filter: blur(70px); }
+.final-blob.f1 { width: 50vw; height: 50vw; background: var(--sage); opacity: 0.16; top: -20vw; left: -10vw; }
+.final-blob.f2 { width: 40vw; height: 40vw; background: var(--clay); opacity: 0.12; bottom: -20vw; right: -10vw; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer { padding: clamp(60px, 8vw, 110px) 0 40px; }
+.footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 70px; border-bottom: 1px solid var(--line); }
+.footer .brand { font-size: 1.7rem; margin-bottom: 22px; }
+.footer-tag { color: var(--muted); max-width: 34ch; font-size: 1rem; }
+.footer-col h6 { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 20px; }
+.footer-col a { display: block; padding: 7px 0; color: var(--forest-soft); font-size: 0.96rem; transition: color 0.3s, transform 0.3s var(--ease); }
+.footer-col a:hover { color: var(--forest); transform: translateX(4px); }
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 28px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--warm-gray); text-transform: uppercase; }
+
+/* big wordmark */
+.footer-mega { font-family: var(--serif); font-size: clamp(4rem, 19vw, 18rem); line-height: 0.85; letter-spacing: -0.02em; color: var(--forest); opacity: 0.07; text-align: center; padding-top: 50px; user-select: none; pointer-events: none; }
+
+/* ============================================================
+   REVEAL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(30px); filter: blur(6px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; filter: blur(0); }
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+.reveal.d4 { transition-delay: 0.32s; }
+
+/* line-by-line hero reveal */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.line-mask > span { display: block; transform: translateY(110%); transition: transform 1s var(--ease); }
+.line-mask.in > span { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .line-mask > span { transition: none; opacity: 1; transform: none; filter: none; }
+  .marquee-track, .scroll-cue .line::after, .blob { animation: none; }
+}
+
+/* safety fallback: force everything visible if frames throttle */
+.reveal-fallback .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+.reveal-fallback .line-mask > span { transform: none !important; transition: none !important; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1080px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo { aspect-ratio: 16/11; max-width: 560px; }
+  .faq-grid { grid-template-columns: 1fr; }
+  .proc-steps { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: grid; }
+  .service-row { grid-template-columns: auto 1fr; gap: 14px 20px; }
+  .service-num { grid-row: 1; }
+  .service-ico { display: none; }
+  .service-desc { grid-column: 1 / -1; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .proj:nth-child(even) { margin-top: 0; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) {
+  .proc-steps { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 32px; }
+  .about-stats { flex-wrap: wrap; gap: 24px; }
+  .lang { display: none; }
+  .lang.mobile { display: flex; }
+}
+
+/* mobile menu */
+.mobile-menu { position: fixed; inset: 0; z-index: 1500; background: var(--ivory); transform: translateY(-100%); transition: transform 0.6s var(--ease); display: flex; flex-direction: column; padding: 30px var(--gut); }
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu-head { display: flex; justify-content: space-between; align-items: center; }
+.mobile-menu nav { display: flex; flex-direction: column; gap: 6px; margin-top: auto; margin-bottom: auto; }
+.mobile-menu nav a { font-family: var(--serif); font-size: clamp(2rem, 9vw, 3.4rem); font-weight: 400; padding: 8px 0; }
+.mobile-menu nav a em { font-style: italic; color: var(--sage); }
+.mm-close { font-size: 2rem; line-height: 1; }
+.nav-toggle { width: 44px; height: 44px; place-items: center; }
+.nav-toggle span { width: 24px; height: 1.5px; background: var(--forest); position: relative; }
+.nav-toggle span::before, .nav-toggle span::after { content: ""; position: absolute; left: 0; width: 100%; height: 100%; background: var(--forest); }
+.nav-toggle span::before { top: -7px; } .nav-toggle span::after { top: 7px; }
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Vermely.design">
+    <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2C12 8 8 11 4 12C8 13 12 16 12 22C12 16 16 13 20 12C16 11 12 8 12 2Z" fill="#7B9773"/>
+    </svg>
+    <span class="brand-text"><b>Vermely</b><span>.design</span></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks"></nav>
+
+  <div class="nav-right">
+    <div class="lang" id="lang"></div>
+    <a href="#kontakt" class="btn btn-primary" id="navCta" data-i18n="nav.cta"><span class="dot"></span><span class="t"></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü"><span></span></button>
+  </div>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-head">
+    <span class="brand"><b>Vermely</b><span>.design</span></span>
+    <button class="mm-close" id="mmClose" aria-label="Schließen">&times;</button>
+  </div>
+  <nav id="mobileNav"></nav>
+  <div class="lang mobile" id="langMobile"></div>
+</div>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="wrap hero-inner">
+      <div class="hero-eyebrow reveal"><span class="eyebrow" data-i18n="hero.eyebrow"></span></div>
+      <h1 class="hero-title" id="heroTitle"></h1>
+      <div class="hero-bottom">
+        <p class="hero-sub reveal d1" data-i18n="hero.sub"></p>
+        <div class="hero-ctas reveal d2">
+          <a href="#kontakt" class="btn btn-primary"><span class="dot"></span><span data-i18n="hero.cta1"></span></a>
+          <a href="#arbeiten" class="btn btn-ghost btn-arrow"><span data-i18n="hero.cta2"></span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M3 13L13 3M13 3H5M13 3V11" stroke="currentColor" stroke-width="1.4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="line"></span><span data-i18n="hero.scroll"></span></div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" id="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section" id="leistungen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="services.eyebrow"></span>
+        <h2 class="section-title" data-i18n="services.title"></h2>
+        <p class="section-intro" data-i18n="services.intro"></p>
+      </div>
+      <div class="services-list" id="servicesList"></div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="section" id="arbeiten">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="portfolio.eyebrow"></span>
+        <h2 class="section-title" data-i18n="portfolio.title">Ejemplos de nuestras webs</h2>
+      </div>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section class="section" id="prozess">
+    <div class="wrap process-wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="process.eyebrow"></span>
+        <h2 class="section-title" data-i18n="process.title"></h2>
+      </div>
+      <div class="process-track">
+        <div class="proc-progress"><i id="procBar"></i></div>
+        <div class="proc-steps" id="procSteps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section" id="studio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="about.eyebrow"></span>
+        <h2 class="section-title" data-i18n="about.title"></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo reveal" id="aboutPhoto">
+          <div class="cap" data-i18n="about.photoCaption"></div>
+        </div>
+        <div class="about-body reveal d1">
+          <p data-i18n="about.body" data-editable="about.body">Somos un estudio creativo independiente formado por Combinamos estrategia, diseño y tecnología para crear experiencias digitales que ayudan a las marcas a destacar. </p>
+          <div class="about-stats" id="aboutStats"></div>
+          <div class="values">
+            <h5 data-i18n="about.valuesTitle"></h5>
+            <div class="values-list" id="valuesList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section" id="stimmen">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="testimonials.eyebrow"></span>
+        <h2 class="section-title" data-i18n="testimonials.title"></h2>
+      </div>
+    </div>
+    <div class="wrap"><div class="testi-scroller" id="testiScroller"></div></div>
+  </section>
+
+  <!-- ===== WHY ===== -->
+  <section class="section" id="warum">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="why.eyebrow"></span>
+        <h2 class="section-title" data-i18n="why.title"></h2>
+      </div>
+      <div class="why-grid" id="whyGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="faq-grid">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow" data-i18n="faq.eyebrow"></span>
+          <h2 class="section-title" data-i18n="faq.title"></h2>
+        </div>
+        <div class="faq-list reveal d1" id="faqList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final" id="kontakt">
+    <span class="final-blob f1"></span>
+    <span class="final-blob f2"></span>
+    <div class="wrap">
+      <span class="eyebrow reveal" data-i18n="finalCta.eyebrow"></span>
+      <h2 class="final-title reveal d1" data-i18n="finalCta.title"></h2>
+      <p class="final-sub reveal d2" data-i18n="finalCta.sub"></p>
+      <div class="reveal d3"><a href="#" class="btn btn-primary" id="finalBtn"><span class="dot"></span><span data-i18n="finalCta.button"></span></a></div>
+      <a class="final-email reveal d3" id="finalEmail" href="#"></a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <span class="brand"><b>Vermely</b><span>.design</span></span>
+          <p class="footer-tag" data-i18n="footer.tagline"></p>
+        </div>
+        <div class="footer-col">
+          <h6 data-i18n="footer.navTitle"></h6>
+          <nav id="footerNav"></nav>
+        </div>
+        <div class="footer-col">
+          <h6 data-i18n="footer.socialTitle"></h6>
+          <a href="#">Instagram</a><a href="#">
+</a><a href="#">LinkedIn</a><a href="#">
+</a>
+        </div>
+        <div class="footer-col">
+          <h6 data-i18n="footer.contactTitle"></h6>
+          <a id="footerEmail" href="/cdn-cgi/l/email-protection#730516011e161f0a5d1716001a141d33141e121a1f5d101c1e"><span class="__cf_email__" data-cfemail="3d4b584f505851441359584e545a537d5a505c5451135e5250">[email&#160;protected]</span></a>
+          <a href="tel:+4915209242879">+49 1520 9242879</a>
+          <a href="#">Leipzig · Alemania</a>
+        </div>
+      </div>
+      <div class="footer-mega">Vermely</div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Vermely.design. <span data-i18n="footer.rights"></span></span>
+        <span data-i18n="footer.crafted"></span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ============================================================
+   VERMELY.DESIGN — trilingual content (DE default, EN, ES)
+   All site copy lives here as structured data. app.js renders
+   the active language and re-renders on switch.
+   ============================================================ */
+
+window.CONTENT = {
+  de: {
+    code: "DE",
+    nav: {
+      work: "Arbeiten",
+      services: "Leistungen",
+      process: "Prozess",
+      studio: "Studio",
+      faq: "FAQ",
+      cta: "Projekt starten",
+    },
+    hero: {
+      eyebrow: "Unabhängiges Kreativstudio",
+      // <em> marks the italic-contrast words
+      title: 'Websites, die nicht nur schön <em>aussehen.</em> Sie liefern <em>Ergebnisse.</em>',
+      sub: "Wir entwickeln digitale Erlebnisse, die Marken wachsen lassen — von der Strategie über das Design bis zur Technologie.",
+      cta1: "Projekt starten",
+      cta2: "Unsere Arbeiten ansehen",
+      scroll: "Scrollen",
+    },
+    marquee: ["Webdesign", "Branding", "UX / UI", "Entwicklung", "Strategie", "Werbung", "Identität", "Print"],
+    services: {
+      eyebrow: "Was wir tun",
+      title: 'Ein Studio. Jede <em>Disziplin,</em> die Ihre Marke braucht.',
+      intro: "Wir verbinden Strategie, Design und Technologie unter einem Dach — kein Outsourcing, keine Vorlagen.",
+      items: [
+        {
+          name: "Webdesign & Entwicklung",
+          desc: "Maßgeschneiderte Websites, die so gut funktionieren, wie sie aussehen. Schnell, skalierbar, unverwechselbar.",
+          tags: ["Corporate Websites", "Landing Pages", "One-Page", "Shopify", "WordPress", "Webflow"],
+        },
+        {
+          name: "UX / UI Design",
+          desc: "Durchdachte Interfaces, die Menschen führen und Conversion steigern — vom Wireframe bis zum Prototyp.",
+          tags: ["User Experience", "User Interface", "Wireframes", "Prototyping"],
+        },
+        {
+          name: "Branding & Identität",
+          desc: "Marken mit Haltung. Wir gestalten visuelle Identitäten, die im Gedächtnis bleiben und konsistent wirken.",
+          tags: ["Logo", "Brand Strategy", "Visual Identity", "Brand Book"],
+        },
+        {
+          name: "Werbedesign",
+          desc: "Creatives, die scrollen stoppen. Performance-Design für die Kanäle, auf denen Ihre Kunden leben.",
+          tags: ["Meta Ads", "Google Ads", "TikTok Ads"],
+        },
+        {
+          name: "Print & Papeterie",
+          desc: "Das Greifbare zählt. Vom Visitenkarten-Set bis zur Beschilderung — Markenerlebnis in Ihren Händen.",
+          tags: ["Visitenkarten", "Flyer", "Speisekarten", "Beschilderung"],
+        },
+      ],
+    },
+    portfolio: {
+      eyebrow: "Ausgewählte Arbeiten",
+      title: 'Marken, an die man sich <em>erinnert.</em>',
+      cta: "Projekt ansehen",
+      items: [
+        { name: "Letterman", category: "Bar & Grill · Leipzig", year: "2026", disc: "Web · Branding", tone: "forest", url: "https://w4dvzdgpz8-source.github.io/Letterman-Bar-grill/" },
+        { name: "Café später Vogel", category: "Café · Leipzig", year: "2026", disc: "Web · Identität", tone: "sage", url: "https://w4dvzdgpz8-source.github.io/cafe-def/" },
+        { name: "Milchbar Pinguin", category: "Eiscafé · Restaurant", year: "2025", disc: "Web · Reservierung", tone: "clay", url: "https://w4dvzdgpz8-source.github.io/Pinguing-Milchbar/" },
+        { name: "Leipzig Immo", category: "Immobilien · Leipzig", year: "2025", disc: "Web · UX/UI", tone: "sand", url: "https://w4dvzdgpz8-source.github.io/Leipzig-Immo/" },
+      ],
+    },
+    process: {
+      eyebrow: "Wie wir arbeiten",
+      title: 'Ein klarer Weg von der Idee zum <em>Ergebnis.</em>',
+      steps: [
+        { t: "Entdeckung", d: "Wir hören zu, recherchieren und verstehen Ihr Geschäft, Ihren Markt und Ihre Menschen." },
+        { t: "Strategie", d: "Wir definieren Positionierung, Botschaft und Ziele — das Fundament jeder Entscheidung." },
+        { t: "Design", d: "Wir gestalten die Identität und das Erlebnis — editorial, präzise, unverwechselbar." },
+        { t: "Entwicklung", d: "Wir bauen schnell, sauber und skalierbar — pixelgenau auf jedem Bildschirm." },
+        { t: "Launch", d: "Wir bringen es live, messen und optimieren — Wachstum endet nicht beim Go-Live." },
+      ],
+    },
+    about: {
+      eyebrow: "Das Studio",
+      title: 'Ein Studio, geführt von <em>zwei Menschen,</em> die eines teilen: Handwerk.',
+      body: "Wir sind Alexandre Vermillion und Ana Melissa, die Gründer von Vermely.design. Als Webdesigner und Experten für Design und Marketingstrategie helfen wir Marken, eine starke und stimmige digitale Präsenz aufzubauen. Was uns auszeichnet, ist die Nähe und Transparenz zu jedem Kunden: Wir arbeiten an ihrer Seite, hören aufmerksam zu und reagieren umgehend auf jede Anfrage. Wir sind überzeugt, dass herausragende Arbeit auf Vertrauen, Sorgfalt im Detail und ehrlicher Kommunikation von Anfang bis Ende beruht.",
+      photoCaption: "Das Gründerpaar — Alexandre Vermillion Solani Torrecillas & Ana Melissa Camarena Garrido",
+      valuesTitle: "Wofür wir stehen",
+      values: ["Qualität", "Nähe", "Kreativität", "Ehrlichkeit", "Exzellenz"],
+      stats: [
+        { n: "3", l: "Länder mit Kunden — Deutschland, Mexiko und Spanien" },
+      ],
+    },
+    testimonials: {
+      eyebrow: "Stimmen",
+      title: 'Was unsere Kunden <em>sagen.</em>',
+      items: [
+        { q: "Sie haben unsere Marke nicht nur neu gestaltet — sie haben verstanden, wer wir sein wollen. Der Launch hat unseren Umsatz in drei Monaten verdoppelt.", name: "Leonie & Adrian", role: "Café später Vogel" },
+        { q: "Präzise, ehrlich und unglaublich talentiert. Jedes Detail saß. Wir haben nie das Gefühl gehabt, nur eine Nummer zu sein.", name: "Inhaber", role: "Letterman Bar & Grill" },
+        { q: "Das eleganteste Design, das wir je hatten — und es verkauft. Eine seltene Kombination.", name: "Team", role: "Milchbar Pinguin" },
+        { q: "Ein Studio, das zuhört. Das Ergebnis fühlt sich an wie wir, nur besser. Absolute Empfehlung.", name: "Maklerteam", role: "Leipzig Immo" },
+      ],
+    },
+    why: {
+      eyebrow: "Warum Vermely.design",
+      title: 'Kein Baukasten. Kein <em>Mittelmaß.</em>',
+      points: [
+        { t: "Maßgeschneidert", d: "Jedes Projekt entsteht von Grund auf neu. Keine Templates, keine Abkürzungen." },
+        { t: "Geschäftsorientiert", d: "Design ist ein Werkzeug. Wir entwerfen für Ziele, nicht für Auszeichnungen." },
+        { t: "Conversion im Fokus", d: "Schön ist die halbe Miete. Die andere Hälfte sind messbare Resultate." },
+        { t: "Persönliche Betreuung", d: "Sie sprechen direkt mit den Menschen, die Ihr Projekt gestalten." },
+        { t: "Kontinuierlicher Support", d: "Wir verschwinden nicht nach dem Launch. Wir wachsen mit Ihnen." },
+      ],
+    },
+    faq: {
+      eyebrow: "Häufige Fragen",
+      title: 'Gut zu <em>wissen.</em>',
+      items: [
+        { q: "Wie lange dauert ein typisches Projekt?", a: "Eine Landing Page benötigt 2–3 Wochen, eine vollständige Website mit Branding 6–10 Wochen. Wir geben Ihnen nach dem ersten Gespräch einen klaren Zeitplan." },
+        { q: "Mit welchen Technologien arbeitet ihr?", a: "Je nach Projekt: Webflow, Shopify, WordPress oder maßgeschneiderter Code mit Next.js und React. Wir wählen das richtige Werkzeug — nicht das bequemste." },
+        { q: "Arbeitet ihr auch international?", a: "Ja. Wir arbeiten remote mit Kunden in ganz Europa und darüber hinaus. Mehrsprachige Projekte sind unsere Spezialität." },
+        { q: "Was kostet ein Projekt?", a: "Jedes Projekt ist individuell. Nach einem unverbindlichen Erstgespräch erhalten Sie ein transparentes Festpreis-Angebot." },
+        { q: "Bietet ihr auch laufende Betreuung an?", a: "Ja. Wir bieten Wartung, Optimierung und kontinuierliche Weiterentwicklung als monatliche Partnerschaft an." },
+      ],
+    },
+    finalCta: {
+      eyebrow: "Lassen Sie uns reden",
+      title: 'Bereit, etwas <em>Außergewöhnliches</em> zu bauen?',
+      sub: "Erzählen Sie uns von Ihrem Projekt. Wir antworten innerhalb von 24 Stunden.",
+      button: "Projekt starten",
+      email: "vermely.design@gmail.com",
+    },
+    footer: {
+      tagline: "Ein unabhängiges Kreativstudio. Strategie, Design und Technologie aus einer Hand.",
+      navTitle: "Navigation",
+      socialTitle: "Sozial",
+      contactTitle: "Kontakt",
+      rights: "Alle Rechte vorbehalten.",
+      crafted: "Mit Sorgfalt gestaltet in Europa.",
+    },
+  },
+
+  en: {
+    code: "EN",
+    nav: { work: "Work", services: "Services", process: "Process", studio: "Studio", faq: "FAQ", cta: "Start a project" },
+    hero: {
+      eyebrow: "Independent creative studio",
+      title: "Websites that don't just look <em>beautiful.</em> They generate <em>results.</em>",
+      sub: "We craft digital experiences that help brands grow — from strategy and design to technology.",
+      cta1: "Start a project",
+      cta2: "See our work",
+      scroll: "Scroll",
+    },
+    marquee: ["Web Design", "Branding", "UX / UI", "Development", "Strategy", "Advertising", "Identity", "Print"],
+    services: {
+      eyebrow: "What we do",
+      title: 'One studio. Every <em>discipline</em> your brand needs.',
+      intro: "We bring strategy, design and technology under one roof — no outsourcing, no templates.",
+      items: [
+        { name: "Web Design & Development", desc: "Custom websites that work as well as they look. Fast, scalable, unmistakable.", tags: ["Corporate Websites", "Landing Pages", "One-Page", "Shopify", "WordPress", "Webflow"] },
+        { name: "UX / UI Design", desc: "Thoughtful interfaces that guide people and lift conversion — from wireframe to prototype.", tags: ["User Experience", "User Interface", "Wireframes", "Prototyping"] },
+        { name: "Branding & Identity", desc: "Brands with a point of view. We design visual identities that stay memorable and consistent.", tags: ["Logo", "Brand Strategy", "Visual Identity", "Brand Book"] },
+        { name: "Advertising Design", desc: "Creatives that stop the scroll. Performance design for the channels your customers live on.", tags: ["Meta Ads", "Google Ads", "TikTok Ads"] },
+        { name: "Print & Stationery", desc: "The tangible matters. From business cards to signage — brand experience in your hands.", tags: ["Business Cards", "Flyers", "Menus", "Signage"] },
+      ],
+    },
+    portfolio: {
+      eyebrow: "Selected work",
+      title: 'Brands people <em>remember.</em>',
+      cta: "View project",
+      items: [
+        { name: "Letterman", category: "Bar & Grill · Leipzig", year: "2026", disc: "Web · Branding", tone: "forest", url: "https://w4dvzdgpz8-source.github.io/Letterman-Bar-grill/" },
+        { name: "Café später Vogel", category: "Café · Leipzig", year: "2026", disc: "Web · Identity", tone: "sage", url: "https://w4dvzdgpz8-source.github.io/cafe-def/" },
+        { name: "Milchbar Pinguin", category: "Ice-Cream Café · Restaurant", year: "2025", disc: "Web · Booking", tone: "clay", url: "https://w4dvzdgpz8-source.github.io/Pinguing-Milchbar/" },
+        { name: "Leipzig Immo", category: "Real Estate · Leipzig", year: "2025", disc: "Web · UX/UI", tone: "sand", url: "https://w4dvzdgpz8-source.github.io/Leipzig-Immo/" },
+      ],
+    },
+    process: {
+      eyebrow: "How we work",
+      title: 'A clear path from idea to <em>outcome.</em>',
+      steps: [
+        { t: "Discovery", d: "We listen, research and understand your business, your market and your people." },
+        { t: "Strategy", d: "We define positioning, message and goals — the foundation of every decision." },
+        { t: "Design", d: "We craft the identity and experience — editorial, precise, unmistakable." },
+        { t: "Development", d: "We build fast, clean and scalable — pixel-perfect on every screen." },
+        { t: "Launch", d: "We go live, measure and optimise — growth doesn't end at go-live." },
+      ],
+    },
+    about: {
+      eyebrow: "The studio",
+      title: 'A studio run by <em>two people</em> who share one thing: craft.',
+      body: "We are Alexandre Vermillion and Ana Melissa, the founders of Vermely.design. As web designers and specialists in both design and marketing strategy, we help brands build a strong, coherent digital presence. What sets us apart is the closeness and transparency we bring to every client: we work by their side, listen carefully and respond to any request right away. We believe outstanding work is built on trust, attention to every detail and honest communication from start to finish.",
+      photoCaption: "The founding couple — Alexandre Vermillion Solani Torrecillas & Ana Melissa Camarena Garrido",
+      valuesTitle: "What we stand for",
+      values: ["Quality", "Closeness", "Creativity", "Honesty", "Excellence"],
+      stats: [ { n: "3", l: "Countries with clients — Germany, Mexico and Spain" } ],
+    },
+    testimonials: {
+      eyebrow: "Voices",
+      title: 'What our clients <em>say.</em>',
+      items: [
+        { q: "They didn't just redesign our brand — they understood who we wanted to be. The launch doubled our revenue in three months.", name: "Leonie & Adrian", role: "Café später Vogel" },
+        { q: "Precise, honest and incredibly talented. Every detail landed. We never felt like just another number.", name: "Inhaber", role: "Letterman Bar & Grill" },
+        { q: "The most elegant design we've ever had — and it sells. A rare combination.", name: "Team", role: "Milchbar Pinguin" },
+        { q: "A studio that listens. The result feels like us, only better. Could not recommend them more.", name: "Maklerteam", role: "Leipzig Immo" },
+      ],
+    },
+    why: {
+      eyebrow: "Why Vermely.design",
+      title: 'No templates. No <em>middle ground.</em>',
+      points: [
+        { t: "Bespoke", d: "Every project is built from scratch. No templates, no shortcuts." },
+        { t: "Business-driven", d: "Design is a tool. We design for goals, not for galleries." },
+        { t: "Conversion-focused", d: "Beautiful is half the job. The other half is measurable results." },
+        { t: "Personal attention", d: "You speak directly with the people designing your project." },
+        { t: "Ongoing support", d: "We don't vanish after launch. We grow with you." },
+      ],
+    },
+    faq: {
+      eyebrow: "Common questions",
+      title: 'Good to <em>know.</em>',
+      items: [
+        { q: "How long does a typical project take?", a: "A landing page takes 2–3 weeks; a full website with branding 6–10 weeks. You'll get a clear timeline after our first call." },
+        { q: "Which technologies do you work with?", a: "Depending on the project: Webflow, Shopify, WordPress, or custom code with Next.js and React. We pick the right tool — not the convenient one." },
+        { q: "Do you work internationally?", a: "Yes. We work remotely with clients across Europe and beyond. Multilingual projects are our speciality." },
+        { q: "How much does a project cost?", a: "Every project is bespoke. After a no-obligation first call you'll receive a transparent fixed-price proposal." },
+        { q: "Do you offer ongoing support?", a: "Yes. We offer maintenance, optimisation and continuous improvement as a monthly partnership." },
+      ],
+    },
+    finalCta: {
+      eyebrow: "Let's talk",
+      title: 'Ready to build something <em>exceptional?</em>',
+      sub: "Tell us about your project. We reply within 24 hours.",
+      button: "Start a project",
+      email: "vermely.design@gmail.com",
+    },
+    footer: {
+      tagline: "An independent creative studio. Strategy, design and technology under one roof.",
+      navTitle: "Navigation",
+      socialTitle: "Social",
+      contactTitle: "Contact",
+      rights: "All rights reserved.",
+      crafted: "Crafted with care in Europe.",
+    },
+  },
+
+  es: {
+    code: "ES",
+    nav: { work: "Proyectos", services: "Servicios", process: "Proceso", studio: "Estudio", faq: "FAQ", cta: "Iniciar proyecto" },
+    hero: {
+      eyebrow: "Estudio creativo independiente",
+      title: "Webs que no solo se ven <em>hermosas.</em> Generan <em>resultados.</em>",
+      sub: "Creamos experiencias digitales que hacen crecer a las marcas — de la estrategia y el diseño a la tecnología.",
+      cta1: "Iniciar proyecto",
+      cta2: "Ver nuestro trabajo",
+      scroll: "Desliza",
+    },
+    marquee: ["Diseño Web", "Branding", "UX / UI", "Desarrollo", "Estrategia", "Publicidad", "Identidad", "Print"],
+    services: {
+      eyebrow: "Qué hacemos",
+      title: 'Un estudio. Cada <em>disciplina</em> que tu marca necesita.',
+      intro: "Unimos estrategia, diseño y tecnología bajo un mismo techo — sin externalizar, sin plantillas.",
+      items: [
+        { name: "Diseño y Desarrollo Web", desc: "Webs a medida que funcionan tan bien como lucen. Rápidas, escalables, inconfundibles.", tags: ["Webs Corporativas", "Landing Pages", "One-Page", "Shopify", "WordPress", "Webflow"] },
+        { name: "Diseño UX / UI", desc: "Interfaces pensadas que guían a las personas y elevan la conversión — del wireframe al prototipo.", tags: ["User Experience", "User Interface", "Wireframes", "Prototipos"] },
+        { name: "Branding e Identidad", desc: "Marcas con criterio. Diseñamos identidades visuales memorables y consistentes.", tags: ["Logotipo", "Estrategia de Marca", "Identidad Visual", "Brand Book"] },
+        { name: "Diseño Publicitario", desc: "Creatividades que frenan el scroll. Diseño de performance para los canales donde viven tus clientes.", tags: ["Meta Ads", "Google Ads", "TikTok Ads"] },
+        { name: "Print y Papelería", desc: "Lo tangible importa. De la tarjeta de visita a la señalética — experiencia de marca en tus manos.", tags: ["Tarjetas", "Flyers", "Menús", "Señalética"] },
+      ],
+    },
+    portfolio: {
+      eyebrow: "Trabajo seleccionado",
+      title: 'Marcas que la gente <em>recuerda.</em>',
+      cta: "Ver proyecto",
+      items: [
+        { name: "Letterman", category: "Bar & Grill · Leipzig", year: "2026", disc: "Web · Branding", tone: "forest", url: "https://w4dvzdgpz8-source.github.io/Letterman-Bar-grill/" },
+        { name: "Café später Vogel", category: "Café · Leipzig", year: "2026", disc: "Web · Identidad", tone: "sage", url: "https://w4dvzdgpz8-source.github.io/cafe-def/" },
+        { name: "Milchbar Pinguin", category: "Heladería · Restaurante", year: "2025", disc: "Web · Reservas", tone: "clay", url: "https://w4dvzdgpz8-source.github.io/Pinguing-Milchbar/" },
+        { name: "Leipzig Immo", category: "Inmobiliaria · Leipzig", year: "2025", disc: "Web · UX/UI", tone: "sand", url: "https://w4dvzdgpz8-source.github.io/Leipzig-Immo/" },
+      ],
+    },
+    process: {
+      eyebrow: "Cómo trabajamos",
+      title: 'Un camino claro de la idea al <em>resultado.</em>',
+      steps: [
+        { t: "Descubrimiento", d: "Escuchamos, investigamos y entendemos tu negocio, tu mercado y tu gente." },
+        { t: "Estrategia", d: "Definimos posicionamiento, mensaje y objetivos — la base de cada decisión." },
+        { t: "Diseño", d: "Creamos la identidad y la experiencia — editorial, precisa, inconfundible." },
+        { t: "Desarrollo", d: "Construimos rápido, limpio y escalable — pixel-perfect en cada pantalla." },
+        { t: "Lanzamiento", d: "Publicamos, medimos y optimizamos — el crecimiento no termina en el go-live." },
+      ],
+    },
+    about: {
+      eyebrow: "El estudio",
+      title: 'Un estudio dirigido por <em>dos personas</em> que comparten algo: el oficio.',
+      body: "Somos Alexandre Vermillion y Ana Melissa, fundadores de Vermely.design. Diseñadores web y especialistas tanto en diseño como en estrategia de marketing, ayudamos a las marcas a construir una presencia digital sólida y coherente. Lo que nos diferencia es la cercanía y la transparencia con cada cliente: trabajamos a su lado, escuchamos con atención y respondemos a cualquier petición al instante. Creemos que un gran proyecto nace de la confianza, el cuidado en cada detalle y una comunicación honesta de principio a fin.",
+      photoCaption: "La pareja fundadora — Alexandre Vermillion Solani Torrecillas & Ana Melissa Camarena Garrido",
+      valuesTitle: "Lo que defendemos",
+      values: ["Calidad", "Cercanía", "Creatividad", "Honestidad", "Excelencia"],
+      stats: [ { n: "3", l: "Países con clientes — Alemania, México y España" } ],
+    },
+    testimonials: {
+      eyebrow: "Voces",
+      title: 'Lo que dicen nuestros <em>clientes.</em>',
+      items: [
+        { q: "No solo rediseñaron nuestra marca — entendieron quiénes queríamos ser. El lanzamiento duplicó nuestras ventas en tres meses.", name: "Leonie & Adrian", role: "Café später Vogel" },
+        { q: "Precisos, honestos e increíblemente talentosos. Cada detalle encajó. Nunca nos sentimos un número más.", name: "Inhaber", role: "Letterman Bar & Grill" },
+        { q: "El diseño más elegante que hemos tenido — y vende. Una combinación poco común.", name: "Equipo", role: "Milchbar Pinguin" },
+        { q: "Un estudio que escucha. El resultado se siente como nosotros, pero mejor. Los recomiendo sin dudar.", name: "Maklerteam", role: "Leipzig Immo" },
+      ],
+    },
+    why: {
+      eyebrow: "Por qué Vermely.design",
+      title: 'Sin plantillas. Sin <em>término medio.</em>',
+      points: [
+        { t: "A medida", d: "Cada proyecto se construye desde cero. Sin plantillas, sin atajos." },
+        { t: "Orientado al negocio", d: "El diseño es una herramienta. Diseñamos para objetivos, no para galerías." },
+        { t: "Foco en conversión", d: "Lo bello es la mitad. La otra mitad son resultados medibles." },
+        { t: "Atención personal", d: "Hablas directamente con las personas que diseñan tu proyecto." },
+        { t: "Soporte continuo", d: "No desaparecemos tras el lanzamiento. Crecemos contigo." },
+      ],
+    },
+    faq: {
+      eyebrow: "Preguntas frecuentes",
+      title: 'Bueno <em>saberlo.</em>',
+      items: [
+        { q: "¿Cuánto dura un proyecto típico?", a: "Una landing page tarda 2–3 semanas; una web completa con branding, 6–10 semanas. Tendrás un calendario claro tras la primera llamada." },
+        { q: "¿Con qué tecnologías trabajáis?", a: "Según el proyecto: Webflow, Shopify, WordPress o código a medida con Next.js y React. Elegimos la herramienta correcta — no la cómoda." },
+        { q: "¿Trabajáis internacionalmente?", a: "Sí. Trabajamos en remoto con clientes de toda Europa y más allá. Los proyectos multiidioma son nuestra especialidad." },
+        { q: "¿Cuánto cuesta un proyecto?", a: "Cada proyecto es único. Tras una primera llamada sin compromiso recibirás una propuesta de precio cerrado y transparente." },
+        { q: "¿Ofrecéis soporte continuo?", a: "Sí. Ofrecemos mantenimiento, optimización y mejora continua como una colaboración mensual." },
+      ],
+    },
+    finalCta: {
+      eyebrow: "Hablemos",
+      title: '¿Listo para construir algo <em>excepcional?</em>',
+      sub: "Cuéntanos sobre tu proyecto. Respondemos en menos de 24 horas.",
+      button: "Iniciar proyecto",
+      email: "vermely.design@gmail.com",
+    },
+    footer: {
+      tagline: "Un estudio creativo independiente. Estrategia, diseño y tecnología bajo un mismo techo.",
+      navTitle: "Navegación",
+      socialTitle: "Social",
+      contactTitle: "Contacto",
+      rights: "Todos los derechos reservados.",
+      crafted: "Creado con cuidado en Europa.",
+    },
+  },
+};
+
+</script>
+<script>
+/* ============================================================
+   VERMELY.DESIGN — app.js
+   Trilingual render engine + interactions
+   ============================================================ */
+(function () {
+  "use strict";
+
+  const C = window.CONTENT;
+  const LANGS = ["de", "en", "es"];
+  const STORE_KEY = "sl-lang";
+  let lang = localStorage.getItem(STORE_KEY) || "de";
+  if (!LANGS.includes(lang)) lang = "de";
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const path = (obj, p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+
+  // section anchors for nav
+  const NAV_MAP = [
+    { key: "nav.services", href: "#leistungen" },
+    { key: "nav.work", href: "#arbeiten" },
+    { key: "nav.process", href: "#prozess" },
+    { key: "nav.studio", href: "#studio" },
+    { key: "nav.faq", href: "#faq" },
+  ];
+
+  /* ---------- striped placeholder ---------- */
+  const TONES = {
+    forest: ["#3A1E25", "#4E2A33"],
+    sage:   ["#8A3A46", "#76313C"],
+    clay:   ["#B08968", "#9C7656"],
+    sand:   ["#C8BBA0", "#B7A888"],
+  };
+  function stripe(tone) {
+    const [a, b] = TONES[tone] || TONES.sage;
+    return `background:${a};background-image:repeating-linear-gradient(135deg, ${a} 0, ${a} 14px, ${b} 14px, ${b} 28px);`;
+  }
+
+  /* ---------- per-project logo lockups (name in its own decorative lettering) ---------- */
+  const LOGOS = {
+    "Letterman": `
+      <span class="lg-rule"></span>
+      <span class="lg-main" style="font-family:'Bodoni Moda',serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(1.7rem,3.4vw,2.5rem)">Letterman</span>
+      <span class="lg-sub" style="letter-spacing:.42em">Classic Bar &amp; Grill</span>
+      <span class="lg-rule"></span>`,
+    "Café später Vogel": `
+      <span class="lg-main" style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:.92;letter-spacing:.01em">café<br><em style="font-style:italic">später vogel</em></span>
+      <span class="lg-sub" style="letter-spacing:.34em;margin-top:.9em">Leipzig</span>`,
+    "Milchbar Pinguin": `
+      <span class="lg-main" style="font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:.95">Milchbar</span>
+      <span class="lg-sub" style="letter-spacing:.5em;margin-top:.5em;font-size:.78rem">P I N G U I N</span>`,
+    "Leipzig Immo": `
+      <span class="lg-main" style="font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(1.4rem,2.8vw,2rem)">Leipzig</span>
+      <span class="lg-sub" style="letter-spacing:.6em;margin-top:.55em;padding-top:.7em;border-top:1px solid currentColor">I M M O</span>`,
+  };
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+  function render() {
+    const t = C[lang];
+    document.documentElement.lang = lang;
+
+    // simple [data-i18n] nodes (innerHTML — copy trusted, allows <em>)
+    $$("[data-i18n]").forEach((node) => {
+      const key = node.getAttribute("data-i18n");
+      const v = path(t, key);
+      if (typeof v !== "string") return;
+
+      // editable nodes: user-typed copy persists per language (localStorage)
+      const editKey = node.getAttribute("data-editable");
+      if (editKey) {
+        // version the saved edit by the source text, so updating the source copy
+        // always supersedes a stale saved edit
+        let sig = 0; for (let i = 0; i < v.length; i++) sig = (sig * 31 + v.charCodeAt(i)) | 0;
+        const store = "vermely.edit." + editKey + "." + lang + ".s" + sig;
+        const saved = localStorage.getItem(store);
+        node.innerHTML = (saved != null) ? saved : v;
+        node.setAttribute("contenteditable", "true");
+        node.setAttribute("spellcheck", "false");
+        node.classList.add("editable-copy");
+        node.dataset.store = store;
+        if (!node.dataset.editWired) {
+          node.dataset.editWired = "1";
+          node.addEventListener("input", () => {
+            localStorage.setItem(node.dataset.store, node.innerHTML);
+          });
+        }
+        return;
+      }
+      node.innerHTML = v;
+    });
+
+    // hero title
+    const heroTitle = $("#heroTitle");
+    heroTitle.className = "hero-title line-mask";
+    heroTitle.innerHTML = `<span>${t.hero.title}</span>`;
+    setTimeout(() => heroTitle.classList.add("in"), 90);
+
+    // nav links
+    const nav = $("#navLinks");
+    nav.innerHTML = "";
+    NAV_MAP.forEach(({ key, href }) => {
+      const a = el("a", null, path(t, key));
+      a.href = href;
+      nav.appendChild(a);
+    });
+
+    // mobile nav
+    const mnav = $("#mobileNav");
+    mnav.innerHTML = "";
+    NAV_MAP.forEach(({ key, href }, i) => {
+      const a = el("a", null, `<span style="font-family:var(--mono);font-size:0.9rem;color:var(--sage);margin-right:14px;vertical-align:middle">0${i + 1}</span>${path(t, key)}`);
+      a.href = href;
+      a.addEventListener("click", closeMobile);
+      mnav.appendChild(a);
+    });
+
+    // footer nav
+    const fnav = $("#footerNav");
+    fnav.innerHTML = "";
+    NAV_MAP.forEach(({ key, href }) => {
+      const a = el("a", null, path(t, key));
+      a.href = href;
+      fnav.appendChild(a);
+    });
+
+    // language switches
+    buildLang($("#lang"));
+    buildLang($("#langMobile"));
+
+    // marquee (doubled for seamless loop)
+    const mt = $("#marqueeTrack");
+    const words = t.marquee.concat(t.marquee);
+    mt.innerHTML = words.map((w) => `<span>${w}</span>`).join("");
+
+    // services
+    const sl = $("#servicesList");
+    sl.innerHTML = "";
+    t.services.items.forEach((s, i) => {
+      const row = el("div", "service-row reveal");
+      row.style.transitionDelay = (i * 0.05) + "s";
+      row.innerHTML = `
+        <div class="service-num">0${i + 1}</div>
+        <div><h3 class="service-name">${s.name}</h3>
+          <div class="service-tags">${s.tags.map((x) => `<span>${x}</span>`).join("")}</div>
+        </div>
+        <p class="service-desc">${s.desc}</p>
+        <svg class="service-ico" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="19" stroke="#1E3A2D" stroke-width="1"/>
+          <path d="M14 20h12M20 14v12" stroke="#1E3A2D" stroke-width="1"/>
+        </svg>`;
+      sl.appendChild(row);
+    });
+
+    // portfolio
+    const pg = $("#portfolioGrid");
+    pg.innerHTML = "";
+    t.portfolio.items.forEach((p, i) => {
+      const card = el(p.url ? "a" : "div", "proj reveal");
+      if (p.url) { card.href = p.url; card.target = "_blank"; card.rel = "noopener"; }
+      card.style.transitionDelay = ((i % 2) * 0.08) + "s";
+      card.innerHTML = `
+        <div class="proj-media">
+          <div class="ph" style="${stripe(p.tone)}"></div>
+          <div class="proj-scrim"></div>
+          <div class="proj-logo">${LOGOS[p.name] || `<span class="lg-main" style="font-family:var(--serif);font-size:2rem">${p.name}</span>`}</div>
+          <span class="ph-label">${p.disc}</span>
+          <div class="view"><span>${t.portfolio.cta}</span></div>
+        </div>
+        <div class="proj-meta">
+          <div><div class="proj-name">${p.name}</div>
+            <div class="proj-cat">${p.category}</div>
+            <div class="proj-disc">${p.disc}</div>
+          </div>
+          <div class="proj-year">${p.year}</div>
+        </div>`;
+      pg.appendChild(card);
+    });
+
+    // process
+    const ps = $("#procSteps");
+    ps.innerHTML = "";
+    t.process.steps.forEach((s, i) => {
+      const step = el("div", "proc-step reveal");
+      step.style.transitionDelay = (i * 0.06) + "s";
+      step.dataset.idx = i;
+      step.innerHTML = `<div class="num">0${i + 1}</div><div class="node"></div><h4>${s.t}</h4><p>${s.d}</p>`;
+      ps.appendChild(step);
+    });
+
+    // about stats + values
+    const st = $("#aboutStats");
+    st.innerHTML = t.about.stats.map((s) => `<div class="stat"><div class="n">${s.n}</div><div class="l">${s.l}</div></div>`).join("");
+    const vl = $("#valuesList");
+    vl.innerHTML = t.about.values.map((v) => `<span class="value-chip">${v}</span>`).join("");
+
+    // testimonials
+    const ts = $("#testiScroller");
+    ts.innerHTML = "";
+    t.testimonials.items.forEach((q) => {
+      const initials = q.name.split(" ").map((w) => w[0]).slice(0, 2).join("");
+      const card = el("div", "testi-card");
+      card.innerHTML = `
+        <div><div class="quote-mark">&ldquo;</div><p class="quote">${q.q}</p></div>
+        <div class="testi-who"><div class="av">${initials}</div>
+          <div><div class="nm">${q.name}</div><div class="rl">${q.role}</div></div>
+        </div>`;
+      ts.appendChild(card);
+    });
+
+    // why
+    const wg = $("#whyGrid");
+    wg.innerHTML = "";
+    t.why.points.forEach((p, i) => {
+      const cell = el("div", "why-cell reveal");
+      cell.style.transitionDelay = (i * 0.05) + "s";
+      cell.innerHTML = `<div class="wn">0${i + 1}</div><h4>${p.t}</h4><p>${p.d}</p>`;
+      wg.appendChild(cell);
+    });
+
+    // faq
+    const fl = $("#faqList");
+    fl.innerHTML = "";
+    t.faq.items.forEach((f) => {
+      const item = el("div", "faq-item");
+      item.innerHTML = `<button class="faq-q"><span>${f.q}</span><span class="ico"></span></button><div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>`;
+      fl.appendChild(item);
+    });
+
+    // contact email
+    const mail = t.finalCta.email;
+    const fe = $("#finalEmail"); fe.textContent = mail; fe.href = "mailto:" + mail;
+    const fb = $("#finalBtn"); fb.href = "mailto:" + mail;
+    const foe = $("#footerEmail"); foe.textContent = mail; foe.href = "mailto:" + mail;
+
+    $("#year").textContent = new Date().getFullYear();
+
+    observeReveals();
+  }
+
+  function buildLang(container) {
+    if (!container) return;
+    container.innerHTML = "";
+    LANGS.forEach((l) => {
+      const b = el("button", l === lang ? "active" : null, C[l].code);
+      b.addEventListener("click", () => setLang(l));
+      container.appendChild(b);
+    });
+  }
+
+  function setLang(l) {
+    if (l === lang) return;
+    lang = l;
+    localStorage.setItem(STORE_KEY, l);
+    render();
+  }
+
+  /* ============================================================
+     REVEAL
+     ============================================================ */
+  let io;
+  function observeReveals() {
+    if (!io) {
+      io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }
+    $$(".reveal:not(.in)").forEach((n) => io.observe(n));
+    // immediate pass: anything already in the first viewport reveals now
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight;
+      $$(".reveal:not(.in)").forEach((n) => {
+        if (n.getBoundingClientRect().top < vh * 0.92) { n.classList.add("in"); io.unobserve(n); }
+      });
+    });
+  }
+
+  // Safety net: never let content stay permanently hidden if animation frames
+  // are throttled (background tab / headless capture).
+  window.addEventListener("load", () => {
+    setTimeout(() => document.documentElement.classList.add("reveal-fallback"), 2200);
+  });
+
+  /* ============================================================
+     FAQ (event delegation)
+     ============================================================ */
+  document.addEventListener("click", (e) => {
+    const q = e.target.closest(".faq-q");
+    if (!q) return;
+    const item = q.closest(".faq-item");
+    const ans = item.querySelector(".faq-a");
+    const open = item.classList.contains("open");
+    // close siblings
+    $$(".faq-item.open").forEach((it) => {
+      if (it !== item) { it.classList.remove("open"); it.querySelector(".faq-a").style.height = "0px"; }
+    });
+    if (open) { item.classList.remove("open"); ans.style.height = "0px"; }
+    else { item.classList.add("open"); ans.style.height = ans.firstElementChild.offsetHeight + "px"; }
+  });
+
+  /* ============================================================
+     NAV scroll state + mobile menu
+     ============================================================ */
+  const navEl = $("#nav");
+  function onScrollNav() { navEl.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScrollNav, { passive: true });
+  onScrollNav();
+
+  function closeMobile() { $("#mobileMenu").classList.remove("open"); document.body.style.overflow = ""; }
+  $("#navToggle").addEventListener("click", () => { $("#mobileMenu").classList.add("open"); document.body.style.overflow = "hidden"; });
+  $("#mmClose").addEventListener("click", closeMobile);
+
+  /* ============================================================
+     PARALLAX (hero blobs) + PROCESS progress
+     ============================================================ */
+  const blobs = $$(".blob");
+  const procTrack = $(".process-track");
+  const procBar = $("#procBar");
+  let ticking = false;
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      // hero parallax
+      if (y < window.innerHeight * 1.3) {
+        blobs.forEach((b, i) => {
+          const sp = [0.18, -0.12, 0.08][i] || 0.1;
+          b.style.transform = `translate3d(0, ${y * sp}px, 0)`;
+        });
+      }
+      // process timeline
+      if (procTrack) {
+        const r = procTrack.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const total = r.height + vh * 0.5;
+        const prog = Math.max(0, Math.min(1, (vh * 0.75 - r.top) / total));
+        procBar.style.width = (prog * 100) + "%";
+        const steps = $$(".proc-step");
+        const activeCount = Math.round(prog * steps.length);
+        steps.forEach((s, i) => s.classList.toggle("active", i < Math.max(1, activeCount)));
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ============================================================
+     TESTIMONIALS drag-to-scroll
+     ============================================================ */
+  function initDrag() {
+    const sc = $("#testiScroller");
+    if (!sc) return;
+    let down = false, startX = 0, startL = 0, moved = false;
+    sc.addEventListener("pointerdown", (e) => { down = true; moved = false; startX = e.clientX; startL = sc.scrollLeft; sc.classList.add("drag"); });
+    window.addEventListener("pointerup", () => { down = false; sc.classList.remove("drag"); });
+    sc.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      sc.scrollLeft = startL - dx;
+    });
+    sc.addEventListener("click", (e) => { if (moved) e.preventDefault(); }, true);
+  }
+  initDrag();
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  render();
+  onScroll();
+
+  // expose for tweaks
+  window.__SL = { render: () => render(), getLang: () => lang };
+})();
+
+</script>
+
+<!-- Tweaks panel (React, panel-only) -->
+<div id="tweaks-root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel">
+
+/* BEGIN USAGE */
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+// Exports (to window): useTweaks, TweaksPanel, TweakSection, TweakRow, TweakSlider,
+//   TweakToggle, TweakRadio, TweakSelect, TweakText, TweakNumber, TweakColor, TweakButton.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "palette": ["#D97757", "#29261b", "#f6f4ef"],
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        options={['#D97757', '#2A6FDB', '#1F8A5B', '#7A5AE0']}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakColor  label="Palette" value={t.palette}
+//                        options={[['#D97757', '#29261b', '#f6f4ef'],
+//                                  ['#475569', '#0f172a', '#f1f5f9']]}
+//                        onChange={(v) => setTweak('palette', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// TweakRadio is the segmented control for 2–3 short options (auto-falls-back to
+// TweakSelect past ~16/~10 chars per label); reach for TweakSelect directly when
+// options are many or long. For color tweaks always curate 3-4 options rather than
+// a free picker; an option can also be a whole 2–5 color palette (the stored value
+// is the array). The Tweak* controls are a floor, not a ceiling — build custom
+// controls inside the panel if a tweak calls for UI they don't cover.
+/* END USAGE */
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+    transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;box-sizing:border-box;width:100%;min-width:0;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;box-sizing:border-box;min-width:0;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+
+  .twk-chips{display:flex;gap:6px}
+  .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+    padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+    box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+    transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+  .twk-chip:hover{transform:translateY(-1px);
+    box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+  .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+    0 2px 6px rgba(0,0,0,.15)}
+  .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+    display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+  .twk-chip>span>i:first-child{box-shadow:none}
+  .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+    // Same-window signal so in-page listeners (deck-stage rail thumbnails)
+    // can react — the parent message only reaches the host, not peers.
+    window.dispatchEvent(new CustomEvent('tweakchange', { detail: edits }));
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-omelette-chrome=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">
+          {children}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  // Segments wrap mid-word once per-segment width runs out. The track is
+  // ~248px (280 panel − 28 body pad − 4 seg pad), each button loses 12px
+  // to its own padding, and 11.5px system-ui averages ~6.3px/char — so 2
+  // options fit ~16 chars each, 3 fit ~10. Past that (or >3 options), fall
+  // back to a dropdown rather than wrap.
+  const labelLen = (o) => String(typeof o === 'object' ? o.label : o).length;
+  const maxLen = options.reduce((m, o) => Math.max(m, labelLen(o)), 0);
+  const fitsAsSegments = maxLen <= ({ 2: 16, 3: 10 }[options.length] ?? 0);
+  if (!fitsAsSegments) {
+    // <select> emits strings — map back to the original option value so the
+    // fallback stays type-preserving (numbers, booleans) like the segment path.
+    const resolve = (s) => {
+      const m = options.find((o) => String(typeof o === 'object' ? o.value : o) === s);
+      return m === undefined ? s : typeof m === 'object' ? m.value : m;
+    };
+    return <TweakSelect label={label} value={value} options={options}
+                        onChange={(s) => onChange(resolve(s))} />;
+  }
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+// Relative-luminance contrast pick — checkmarks drawn over a swatch need to
+// read on both #111 and #fafafa without per-option configuration. Hex input
+// only (#rgb / #rrggbb); named or rgb()/hsl() colors fall through to "light".
+function __twkIsLight(hex) {
+  const h = String(hex).replace('#', '');
+  const x = h.length === 3 ? h.replace(/./g, (c) => c + c) : h.padEnd(6, '0');
+  const n = parseInt(x.slice(0, 6), 16);
+  if (Number.isNaN(n)) return true;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return r * 299 + g * 587 + b * 114 > 148000;
+}
+
+const __TwkCheck = ({ light }) => (
+  <svg viewBox="0 0 14 14" aria-hidden="true">
+    <path d="M3 7.2 5.8 10 11 4.2" fill="none" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round"
+          stroke={light ? 'rgba(0,0,0,.78)' : '#fff'} />
+  </svg>
+);
+
+// TweakColor — curated color/palette picker. Each option is either a single
+// hex string or an array of 1-5 hex strings; the card adapts — a lone color
+// renders solid, a palette renders colors[0] as the hero (left ~2/3) with the
+// rest stacked in a sharp column on the right. onChange emits the
+// option in the shape it was passed (string stays string, array stays array).
+// Without options it falls back to the native color input for back-compat.
+function TweakColor({ label, value, options, onChange }) {
+  if (!options || !options.length) {
+    return (
+      <div className="twk-row twk-row-h">
+        <div className="twk-lbl"><span>{label}</span></div>
+        <input type="color" className="twk-swatch" value={value}
+               onChange={(e) => onChange(e.target.value)} />
+      </div>
+    );
+  }
+  // Native <input type=color> emits lowercase hex per the HTML spec, so
+  // compare case-insensitively. String() guards JSON.stringify(undefined),
+  // which returns the primitive undefined (no .toLowerCase).
+  const key = (o) => String(JSON.stringify(o)).toLowerCase();
+  const cur = key(value);
+  return (
+    <TweakRow label={label}>
+      <div className="twk-chips" role="radiogroup">
+        {options.map((o, i) => {
+          const colors = Array.isArray(o) ? o : [o];
+          const [hero, ...rest] = colors;
+          const sup = rest.slice(0, 4);
+          const on = key(o) === cur;
+          return (
+            <button key={i} type="button" className="twk-chip" role="radio"
+                    aria-checked={on} data-on={on ? '1' : '0'}
+                    aria-label={colors.join(', ')} title={colors.join(' · ')}
+                    style={{ background: hero }}
+                    onClick={() => onChange(o)}>
+              {sup.length > 0 && (
+                <span>
+                  {sup.map((c, j) => <i key={j} style={{ background: c }} />)}
+                </span>
+              )}
+              {on && <__TwkCheck light={__twkIsLight(hero)} />}
+            </button>
+          );
+        })}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+<script type="text/babel">
+/* VERMELY.DESIGN — Tweaks panel (controls the vanilla site via CSS vars / data-attrs) */
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "heroBg": "organic",
+  "accent": "#8A3A46",
+  "displayFont": "Cormorant Garamond",
+  "surface": "#ECE3D1"
+}/*EDITMODE-END*/;
+
+const FONT_STACK = {
+  "Cormorant Garamond": '"Cormorant Garamond", Georgia, serif',
+  "Bodoni Moda": '"Bodoni Moda", Georgia, serif',
+  "Fraunces": '"Fraunces", Georgia, serif',
+};
+
+function applyTweaks(t) {
+  const root = document.documentElement;
+  document.body.dataset.herobg = t.heroBg;
+  root.style.setProperty("--sage", t.accent);
+  root.style.setProperty("--serif", FONT_STACK[t.displayFont] || FONT_STACK["Cormorant Garamond"]);
+  root.style.setProperty("--ivory", t.surface);
+  root.style.setProperty("--bg", t.surface);
+}
+
+function TweaksApp() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => { applyTweaks(t); }, [t]);
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Hero" />
+      <TweakRadio label="Background" value={t.heroBg}
+        options={["organic", "aurora", "minimal"]}
+        onChange={(v) => setTweak("heroBg", v)} />
+      <TweakSection label="Brand" />
+      <TweakColor label="Accent" value={t.accent}
+        options={["#8A3A46", "#6E2B36", "#A14A54", "#5C2730"]}
+        onChange={(v) => setTweak("accent", v)} />
+      <TweakSelect label="Display font" value={t.displayFont}
+        options={["Cormorant Garamond", "Bodoni Moda", "Fraunces"]}
+        onChange={(v) => setTweak("displayFont", v)} />
+      <TweakColor label="Surface" value={t.surface}
+        options={["#ECE3D1", "#F0E8D8", "#E7DCC6", "#EDE6D6"]}
+        onChange={(v) => setTweak("surface", v)} />
+    </TweaksPanel>
+  );
+}
+
+// Apply default/persisted values immediately on load (host rewrites the
+// EDITMODE block on disk, so TWEAK_DEFAULTS already reflects saved choices).
+applyTweaks(TWEAK_DEFAULTS);
+
+ReactDOM.createRoot(document.getElementById("tweaks-root")).render(<TweaksApp />);
+
+</script>
+
+</body>
+</html>
